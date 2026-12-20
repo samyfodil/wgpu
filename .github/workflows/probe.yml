@@ -1,0 +1,13 @@
+name: probe
+on:
+  push:
+    branches: [probe-shared-write]
+jobs:
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: CGO_ENABLED=0 go test -v -count=1 ./internal/hal/allbackends/ ./internal/hal/metal/
